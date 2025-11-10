@@ -1,0 +1,68 @@
+.footer {
+  background-color: rgba(230, 220, 240, 0.9);
+  padding: 30px 10%;
+  border-top: 2px solid #800080;
+  margin-top: 40px;
+  width: 100%;
+}
+
+.contact-info {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-info h3 {
+  color: #800080;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.contact-info p {
+  margin: 8px 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.social-links {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-link {
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.telegram {
+  background: #0088cc;
+  color: white;
+}
+
+.vk {
+  background: #4C75A3;
+  color: white;
+}
+
+.whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 5%;
+  }
+}

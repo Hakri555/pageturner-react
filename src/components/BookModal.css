@@ -1,0 +1,132 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* Увеличиваем z-index */
+  padding: 20px;
+  width: 100%;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 80vh; /* Уменьшаем максимальную высоту */
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  margin-top: 40px; /* Добавляем отступ сверху */
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #800080;
+  font-weight: bold;
+  z-index: 2001;
+}
+
+.close:hover {
+  color: #4B0082;
+}
+
+.modal-book-header {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 25px;
+  align-items: flex-start;
+}
+
+.modal-book-cover {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.modal-book-info {
+  flex: 1;
+}
+
+.modal-book-info h2 {
+  color: #800080;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.modal-book-info p {
+  margin: 8px 0;
+  font-size: 1.1rem;
+}
+
+.modal-price {
+  font-size: 1.5rem !important;
+  font-weight: bold;
+  color: #800080 !important;
+  margin-top: 15px !important;
+}
+
+.modal-book-description {
+  margin: 25px 0;
+}
+
+.modal-book-description h3 {
+  color: #800080;
+  margin-bottom: 10px;
+}
+
+.modal-book-description p {
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.add-to-cart-btn {
+  background: #800080;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.add-to-cart-btn:hover {
+  background: #4B0082;
+}
+
+@media (max-width: 768px) {
+  .modal-book-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .modal-book-cover {
+    width: 150px;
+    margin: 0 auto;
+  }
+  
+  .modal-content {
+    padding: 20px;
+    margin: 10px;
+    max-height: 85vh;
+  }
+  
+  .modal-overlay {
+    padding: 10px;
+  }
+}
