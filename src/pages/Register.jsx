@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import './Register.css'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../utils/supabaseClient'
-
+import { hashPassword } from '../utils/authUtils'
+import './Register.css'
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +12,7 @@ const Register = () => {
     confirmPassword: ''
   })
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   const handleChange = (e) => {
@@ -21,35 +22,54 @@ const Register = () => {
     })
   }
 
-
-const handleSubmit = async (e) => {
-  e.preventDefault()
-  
-  if (formData.password !== formData.confirmPassword) {
-    setMessage('Пароли не совпадают!')
-    return
-  }
-
-  try {
-    const { data, error } = await supabase
-      .from('users')
-      .insert([
-        {
-          email: formData.email,
-          password: formData.password, // В реальном приложении хэшируйте пароли!
-          name: formData.name
-        }
-      ])
-      .select()
-
-    if (error) throw error
+  const handleSubmit = async (e) => {
+    e.preventDefault()
     
-    setMessage('Регистрация прошла успешно!')
-    setTimeout(() => navigate('/login'), 1000)
-  } catch (error) {
-    setMessage('Ошибка при регистрации: ' + error.message)
+    if (formData.password !== formData.confirmPassword) {
+      setMessage('❌ Пароли не совпадают!')
+      return
+    }
+
+    // Проверка сложности пароля
+    if (formData.password.length < 6) {
+      setMessage('❌ Пароль должен содержать минимум 6 символов')
+      return
+    }
+
+    setLoading(true)
+    setMessage('')
+
+    try {
+      // Хешируем пароль перед сохранением
+      const hashedPassword = await hashPassword(formData.password)
+
+      const { data, error } = await supabase
+        .from('users')
+        .insert([
+          {
+            name: formData.name,
+            email: formData.email,
+            password_hash: hashedPassword, // Сохраняем хеш
+            balance: 0,
+            created_at: new Date().toISOString()
+          }
+        ])
+        .select()
+
+      if (error) throw error
+      
+      setMessage('✅ Регистрация прошла успешно!')
+      setTimeout(() => navigate('/login'), 1500)
+    } catch (error) {
+      if (error.code === '23505') {
+        setMessage('❌ Пользователь с таким email уже существует')
+      } else {
+        setMessage(`❌ Ошибка: ${error.message}`)
+      }
+    } finally {
+      setLoading(false)
+    }
   }
-}
 
   return (
     <div className="register-main">
@@ -66,6 +86,7 @@ const handleSubmit = async (e) => {
                 value={formData.name}
                 onChange={handleChange}
                 required 
+                disabled={loading}
               />
             </div>
             <div className="form-group">
@@ -77,10 +98,11 @@ const handleSubmit = async (e) => {
                 value={formData.email}
                 onChange={handleChange}
                 required 
+                disabled={loading}
               />
             </div>
             <div className="form-group">
-              <label htmlFor="password">Пароль:</label>
+              <label htmlFor="password">Пароль (мин. 6 символов):</label>
               <input 
                 type="password" 
                 id="password" 
@@ -88,6 +110,8 @@ const handleSubmit = async (e) => {
                 value={formData.password}
                 onChange={handleChange}
                 required 
+                disabled={loading}
+                minLength="6"
               />
             </div>
             <div className="form-group">
@@ -99,14 +123,26 @@ const handleSubmit = async (e) => {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required 
+                disabled={loading}
+                minLength="6"
               />
             </div>
-            <button type="submit" className="register-btn">Зарегистрироваться</button>
+            <button 
+              type="submit" 
+              className="register-btn"
+              disabled={loading}
+            >
+              {loading ? 'Регистрация...' : 'Зарегистрироваться'}
+            </button>
           </form>
           <div className="register-links">
-            <p>Уже есть аккаунт? <Link to="/login">Войдите</Link></p>
+            <p>Уже есть аккаунт? <a href="/login">Войдите</a></p>
           </div>
-          {message && <div className="register-message">{message}</div>}
+          {message && (
+            <div className={`register-message ${message.includes('✅') ? 'success' : 'error'}`}>
+              {message}
+            </div>
+          )}
         </div>
       </div>
     </div>

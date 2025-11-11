@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import './Login.css'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../utils/supabaseClient'
-
+import { verifyPassword } from '../utils/authUtils'
+import './Login.css'
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -10,6 +10,7 @@ const Login = () => {
     password: ''
   })
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   const handleChange = (e) => {
@@ -19,31 +20,51 @@ const Login = () => {
     })
   }
 
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setMessage('')
 
-const handleSubmit = async (e) => {
-  e.preventDefault()
-  
-  try {
-    const { data, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('email', formData.email)
-      .eq('password', formData.password)
-      .single()
+    try {
+      // Ищем пользователя по email
+      const { data: user, error } = await supabase
+        .from('users')
+        .select('*')
+        .eq('email', formData.email)
+        .single()
 
-    if (error) throw error
-    
-    if (data) {
-      setMessage('Вход выполнен успешно!')
-      localStorage.setItem('user', JSON.stringify(data))
-      setTimeout(() => navigate('/'), 1000)
-    } else {
-      setMessage('Неверный email или пароль')
+      if (error) {
+        if (error.code === 'PGRST116') {
+          setMessage('❌ Пользователь с таким email не найден')
+        } else {
+          throw error
+        }
+        return
+      }
+
+      if (!user) {
+        setMessage('❌ Пользователь с таким email не найден')
+        return
+      }
+
+      // Проверяем пароль
+      const isPasswordValid = await verifyPassword(formData.password, user.password_hash)
+      
+      if (isPasswordValid) {
+        // Убираем хеш пароля из данных пользователя
+        const { password_hash, ...userWithoutPassword } = user
+        localStorage.setItem('user', JSON.stringify(userWithoutPassword))
+        setMessage('✅ Вход выполнен успешно!')
+        setTimeout(() => navigate('/'), 1500)
+      } else {
+        setMessage('❌ Неверный пароль')
+      }
+    } catch (error) {
+      setMessage(`❌ Ошибка: ${error.message}`)
+    } finally {
+      setLoading(false)
     }
-  } catch (error) {
-    setMessage('Ошибка при входе: ' + error.message)
   }
-}
 
   return (
     <div className="login-main">
@@ -60,6 +81,7 @@ const handleSubmit = async (e) => {
                 value={formData.email}
                 onChange={handleChange}
                 required 
+                disabled={loading}
               />
             </div>
             <div className="form-group">
@@ -71,14 +93,25 @@ const handleSubmit = async (e) => {
                 value={formData.password}
                 onChange={handleChange}
                 required 
+                disabled={loading}
               />
             </div>
-            <button type="submit" className="login-btn">Войти</button>
+            <button 
+              type="submit" 
+              className="login-btn"
+              disabled={loading}
+            >
+              {loading ? 'Вход...' : 'Войти'}
+            </button>
           </form>
           <div className="login-links">
-            <p>Нет аккаунта? <Link to="/register">Зарегистрируйтесь</Link></p>
+            <p>Нет аккаунта? <a href="/register">Зарегистрируйтесь</a></p>
           </div>
-          {message && <div className="login-message">{message}</div>}
+          {message && (
+            <div className={`login-message ${message.includes('✅') ? 'success' : 'error'}`}>
+              {message}
+            </div>
+          )}
         </div>
       </div>
     </div>

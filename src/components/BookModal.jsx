@@ -1,8 +1,17 @@
 import React from 'react'
+import { useCart } from '../context/CartContext'
 import './BookModal.css'
 
 const BookModal = ({ book, isOpen, onClose }) => {
+  const { addToCart } = useCart()
+
   if (!isOpen || !book) return null
+
+  const handleAddToCart = () => {
+    addToCart(book)
+    alert(`Книга "${book.title}" добавлена в корзину!`)
+    onClose()
+  }
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -15,6 +24,9 @@ const BookModal = ({ book, isOpen, onClose }) => {
               src={book.cover} 
               alt={book.title}
               className="modal-book-cover"
+              onError={(e) => {
+                e.target.src = `https://via.placeholder.com/200x300/800080/FFFFFF?text=${encodeURIComponent(book.title)}`
+              }}
             />
             <div className="modal-book-info">
               <h2>{book.title}</h2>
@@ -32,9 +44,20 @@ const BookModal = ({ book, isOpen, onClose }) => {
             <p>{book.fullDescription}</p>
           </div>
           
-          <button className="add-to-cart-btn">
-            Добавить в корзину
-          </button>
+          <div className="modal-buttons">
+            <button 
+              className="add-to-cart-btn-modal"
+              onClick={handleAddToCart}
+            >
+              Добавить в корзину
+            </button>
+            <button 
+              className="close-modal-btn"
+              onClick={onClose}
+            >
+              Закрыть
+            </button>
+          </div>
         </div>
       </div>
     </div>

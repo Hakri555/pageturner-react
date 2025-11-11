@@ -46,6 +46,24 @@
   color: #4B0082;
 }
 
+.logout-btn {
+  background: transparent;
+  color: #333;
+  border: 2px solid #800080;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 100px;
+  transition: all 0.3s ease;
+  font-family: "Comic Sans MS", "Comic Sans";
+}
+
+.logout-btn:hover {
+  background: #800080;
+  color: white;
+}
+
 @media (max-width: 768px) {
   .nav a {
     margin-left: 30px;

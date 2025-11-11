@@ -1,7 +1,7 @@
 .catalog {
   padding: 20px;
   min-height: calc(100vh - 140px);
-  background: white; /* МЕНЯЕМ НА БЕЛЫЙ */
+  background: white;
   width: 100%;
   margin-top: 0;
 }
@@ -11,9 +11,94 @@
   text-align: center;
   margin-bottom: 30px;
   font-size: 2.5rem;
-  padding-top: 10px;
 }
 
+/* Секция фильтров */
+.filters-section {
+  background: #f8f8ff;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 1px solid #e6e6fa;
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filters-header h2 {
+  color: #800080;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.reset-filters {
+  background: #800080;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.reset-filters:hover {
+  background: #4B0082;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.filter-group select,
+.search-input {
+  padding: 10px;
+  border: 2px solid #e6e6fa;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  transition: border-color 0.3s;
+}
+
+.filter-group select:focus,
+.search-input:focus {
+  outline: none;
+  border-color: #800080;
+}
+
+.search-input {
+  width: 100%;
+}
+
+.filter-results {
+  text-align: center;
+  padding: 10px;
+  background: #e6e6fa;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Сетка книг */
 .books-section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -22,7 +107,37 @@
   margin: 0 auto;
   width: 100%;
   padding: 10px;
-  margin-top: 1000px;
+}
+
+/* Сообщение когда книг нет */
+.no-books {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f8ff;
+  border-radius: 12px;
+  border: 2px dashed #e6e6fa;
+}
+
+.no-books p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.reset-btn {
+  background: #800080;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 5rem;
+  transition: background 0.3s;
+}
+
+.reset-btn:hover {
+  background: #4B0082;
 }
 
 .loading {
@@ -49,7 +164,10 @@
   .books-section {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-    margin-top: 30px;
+  }
+  
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -58,7 +176,16 @@
     grid-template-columns: 1fr;
     gap: 15px;
     padding: 5px;
-    margin-top: 20px;
+  }
+  
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .filters-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
   }
   
   .catalog {
@@ -69,12 +196,15 @@
     font-size: 2rem;
     margin-bottom: 20px;
   }
+  
+  .filters-section {
+    padding: 20px 15px;
+  }
 }
 
 @media (max-width: 480px) {
   .books-section {
     gap: 15px;
-    margin-top: 15px;
   }
   
   .catalog {
