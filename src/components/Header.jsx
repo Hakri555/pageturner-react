@@ -19,7 +19,7 @@ const Header = () => {
   return (
     <header className="header">
       <Link to="/" className="logo">
-        <img src="/bookLogo.png" alt="Логотип PageTurner" width="225" />
+        <img src="/images/logo/bookLogo.png" alt="Логотип PageTurner" width="225" />
       </Link>
       <nav className="nav">
         <Link 
